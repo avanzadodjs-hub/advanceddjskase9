@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced DJs</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #0d0d1a, #1a1a2e);
+      color: white;
+      text-align: center;
+    }
+    header {
+      padding: 40px 20px;
+    }
+    header img {
+      max-width: 250px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 2.5em;
+      margin: 0;
+      color: #FFD700;
+    }
+    h2 {
+      margin: 10px 0;
+      color: #FF1493;
+    }
+    .dj-info {
+      margin: 20px 0;
+    }
+    .player {
+      margin: 40px auto;
+      padding: 20px;
+      background: #111;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 500px;
+    }
+    audio {
+      width: 100%;
+      margin: 10px 0;
+    }
+    .controls button {
+      margin: 5px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .controls button:hover {
+      opacity: 0.8;
+    }
+    .contact {
+      margin: 40px 0;
+    }
+    .contact a {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .btn-whatsapp {
+      background: #25D366;
+      color: white;
+    }
+    .btn-whatsapp:hover {
+      background: #1ebe5a;
+    }
+    .btn-action {
+      background: #007BFF;
+      color: white;
+    }
+    .btn-action:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="cover.png" alt="Advanced DJs Logo">
+    <h1>ADVANCEDDJS</h1>
+    <h2>ELECTRO • DANCE • POP</h2>
+    <p>Donde la música y el estilo se encuentran</p>
+    <div class="dj-info">
+      <p><strong>Cristian Páez DJ</strong> – Progressive House • Melodic • Techno</p>
+      <p><strong>Víctor Fernández DJ</strong> – Indie Dance • Trance • House</p>
+    </div>
+  </header>
+
+  <section class="player">
+    <h3>Reproductor de Música</h3>
+    <audio id="audio" controls>
+      <source src="tracks/track1.mp3" type="audio/mpeg">
+      Tu navegador no soporta el elemento de audio.
+    </audio>
+    <div class="controls">
+      <button onclick="prevTrack()">⏮️ Anterior</button>
+      <button onclick="playPause()">⏯️ Play/Pause</button>
+      <button onclick="nextTrack()">⏭️ Siguiente</button>
+    </div>
+  </section>
+
+  <section class="contact">
+    <a href="https://wa.me/543584871451" target="_blank" class="btn-whatsapp">📱 WhatsApp</a>
+    <a href="#" class="btn-action">📥 Descargar</a>
+    <a href="#" class="btn-action">📅 Reservar</a>
+  </section>
+
+  <script>
+    const tracks = [
+      "tracks/track1.mp3",
+      "tracks/track2.mp3",
+      "tracks/track3.mp3",
+      "tracks/track4.mp3"
+    ];
+    let currentTrack = 0;
+    const audio = document.getElementById("audio");
+
+    function playPause() {
+      if (audio.paused) {
+        audio.play();
+      } else {
+        audio.pause();
+      }
+    }
+
+    function nextTrack() {
+      currentTrack = (currentTrack + 1) % tracks.length;
+      audio.src = tracks[currentTrack];
+      audio.play();
+    }
+
+    function prevTrack() {
+      currentTrack = (currentTrack - 1 + tracks.length) % tracks.length;
+      audio.src = tracks[currentTrack];
+      audio.play();
+    }
+  </script>
+</body>
+</html>
